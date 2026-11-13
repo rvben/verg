@@ -32,7 +32,7 @@ e2e:
 agent-linux:
 	docker run --rm --platform linux/amd64 \
 		-v "$(CURDIR):/src" -w /src \
-		rust:1.90-slim \
+		rust:1.100.0-slim \
 		sh -c "apt-get update -qq && apt-get install -y -qq musl-tools >/dev/null 2>&1 && \
 		       rustup target add x86_64-unknown-linux-musl >/dev/null 2>&1 && \
 		       cargo build --release --target x86_64-unknown-linux-musl --bin verg-agent 2>&1 | tail -3"

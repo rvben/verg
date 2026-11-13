@@ -44,7 +44,7 @@ mkdir -p "$(dirname "$AGENT_BINARY")"
 docker run --rm \
     -v "$PROJECT_DIR:/src" \
     -w /src \
-    rust:1.90-slim \
+    rust:1.100.0-slim \
     sh -c "cargo build --release --bin verg-agent 2>&1 | tail -3 && \
            cp target/release/verg-agent target/e2e/verg-agent"
 
