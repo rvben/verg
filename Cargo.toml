@@ -22,7 +22,7 @@ path = "src/bin/verg_agent.rs"
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 toml = "0.8"
 tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "process", "io-util", "sync", "time", "signal"] }
 thiserror = "2"
