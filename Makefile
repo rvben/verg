@@ -1,4 +1,4 @@
-.PHONY: build release test lint fmt check clean install e2e agent-linux agent-cache release-patch release-minor release-major
+.PHONY: build release test lint fmt check coverage ci-tools clean install e2e agent-linux agent-cache release-patch release-minor release-major
 
 build:
 	cargo build
@@ -17,6 +17,14 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Write a Cobertura coverage report (cobertura.xml) for Codecov.
+coverage:
+	cargo tarpaulin --out xml
+
+# Install the Rust toolchain from rust-toolchain.toml on a bare runner.
+ci-tools:
+	rustup toolchain install
 
 clean:
 	cargo clean
