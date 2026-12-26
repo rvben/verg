@@ -1,4 +1,7 @@
-.PHONY: build release test lint fmt check coverage ci-tools clean install e2e agent-linux agent-cache release-patch release-minor release-major
+# The minimum supported Rust version, as a rustup toolchain name.
+MSRV = $(shell sed -n 's/^rust-version = "\([0-9]*\.[0-9]*\)"$$/\1.0/p' Cargo.toml)
+
+.PHONY: build release test lint fmt check msrv coverage ci-tools clean install e2e agent-linux agent-cache release-patch release-minor release-major
 
 build:
 	cargo build
@@ -17,6 +20,10 @@ fmt:
 	cargo fmt
 
 check: lint test
+
+# Check that the crate builds on the declared minimum supported Rust version.
+msrv:
+	cargo +$(MSRV) check --locked --all-targets
 
 # Write a Cobertura coverage report (cobertura.xml) for Codecov.
 coverage:
